@@ -1,15 +1,18 @@
 version: 2.1
-job:
+jobs:
 build:
 docker:
 - image: mcr.microsoft.com/dotnet/sdk:7.0
-step:
--checkout
+steps:
+- checkout
 -run:
 name:Restore Dependencies
 command: dotnet restore
--run: 
+- run: 
 name:Build Project
+command: dotnet build --Configuration Release
+- run:
+name: Run Tests
 command: dotnet test
 workflows:
 version: 2
